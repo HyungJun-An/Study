@@ -1,55 +1,41 @@
-/*
-    백준 1931
-    1. 아이디어
-        회의가 끝나는 시점을 오름차순으로 정렬 후 첫번째 노드부터 쭉 따라가면서 회의 수 를 카운트하고 출력한다
-
-    2. 시간복잡도
-        O(nlogn) = 100,000 log 100,000
-    3. 자료구조
-        ArrayList<Meet>
-        Meet<int[]> int start, int value
-
-*/
-import java.io.*;
 import java.util.*;
+import java.io.*;
 
 public class Main {
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        int n = Integer.parseInt(br.readLine());
-        List<Meet> list =new ArrayList<>();
-        
+        int N = Integer.parseInt(br.readLine());
+
         StringTokenizer st;
-        for(int i=0; i<n; i++) {
+        Node[] nodes = new Node[N];
+        for(int i=0; i< N; i++) {
             st = new StringTokenizer(br.readLine());
-            int start = Integer.parseInt(st.nextToken());
-            int end = Integer.parseInt(st.nextToken());
-            list.add(new Meet(start,end));
+            nodes[i] = new Node(
+              Integer.parseInt(st.nextToken()),
+              Integer.parseInt(st.nextToken())
+            );
         }
-        Collections.sort(list);
-        int cnt =0 ,lastEnd = 0;
-        for(int i=0; i<n; i++) {
-            Meet now = list.get(i);
-            if(now.start >= lastEnd) {
-                lastEnd = now.end;
-                cnt++;
+        Arrays.sort(nodes);
+        int count =0, lastEnd =0;
+        for(int i=0; i< N; i++) {
+            if(nodes[i].s >= lastEnd) {
+                count++;
+                lastEnd = nodes[i].e;
             }
         }
-        System.out.println(cnt);
+        System.out.println(count);
     }
-    
-}
-class Meet implements Comparable<Meet>{
-    int start, end;
-    public Meet(int start, int end) {
-        this.start = start;
-        this.end = end;
-    }
-    @Override
-    public int compareTo(Meet o) {
-        if(this.end == o.end) {
-            return this.start - o.start;
+    static class Node implements Comparable<Node> {
+        private int s,e;
+        Node(int s, int e) {
+            this.s = s;
+            this.e = e;
         }
-        return this.end - o.end;
+        @Override
+        public int compareTo(Node n) {
+            if(this.e != n.e) return Integer.compare(this.e, n.e);
+            return Integer.compare(this.s,n.s);
+        }
     }
 }
+
